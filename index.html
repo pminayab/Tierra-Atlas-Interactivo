@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>TERRA · Atlas Interactivo 3D</title>
+  <meta name="description" content="Explora la Tierra en 3D: haz clic en cualquier país para ver su capital, idiomas, población y más, con narración por voz." />
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,400&family=Space+Mono:wght@400;700&family=Spline+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de carga -->
+  <div id="loader" class="loader">
+    <div class="loader__orbit">
+      <div class="loader__planet"></div>
+      <div class="loader__moon"></div>
+    </div>
+    <p class="loader__text">Cartografiando el planeta…</p>
+  </div>
+
+  <!-- Capa de estrellas -->
+  <div class="starfield" aria-hidden="true"></div>
+
+  <!-- Globo 3D -->
+  <div id="globe"></div>
+
+  <!-- Encabezado / marca -->
+  <header class="brand">
+    <div class="brand__mark" aria-hidden="true">
+      <span class="brand__ring"></span>
+      <span class="brand__dot"></span>
+    </div>
+    <div class="brand__text">
+      <h1>TERRA</h1>
+      <p>Atlas interactivo 3D</p>
+    </div>
+  </header>
+
+  <!-- Buscador -->
+  <div class="search">
+    <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="16.5" y1="16.5" x2="21" y2="21"></line></svg>
+    <input id="search-input" type="text" placeholder="Buscar país…" autocomplete="off" aria-label="Buscar país" />
+    <ul id="search-results" class="search__results" role="listbox"></ul>
+  </div>
+
+  <!-- Controles -->
+  <div class="controls">
+    <button id="btn-rotate" class="ctrl ctrl--active" title="Rotación automática" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"></path><polyline points="21 3 21 9 15 9"></polyline></svg>
+      <span>Girar</span>
+    </button>
+    <button id="btn-reset" class="ctrl" title="Vista inicial">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+      <span>Reiniciar</span>
+    </button>
+  </div>
+
+  <!-- Tooltip flotante de hover -->
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <!-- Indicador de coordenadas -->
+  <div class="readout">
+    <span id="readout-lat">LAT —</span>
+    <span class="readout__sep">/</span>
+    <span id="readout-lng">LNG —</span>
+  </div>
+
+  <!-- Panel de información del país -->
+  <aside id="panel" class="panel" aria-hidden="true">
+    <button id="panel-close" class="panel__close" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+    </button>
+
+    <div class="panel__head">
+      <div id="panel-flag" class="panel__flag"></div>
+      <div class="panel__title">
+        <h2 id="panel-name">—</h2>
+        <p id="panel-official">—</p>
+      </div>
+    </div>
+
+    <div class="panel__audio">
+      <button id="btn-audio" class="audio-btn">
+        <svg class="audio-btn__play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+        <svg class="audio-btn__stop" viewBox="0 0 24 24" hidden><rect x="6" y="6" width="12" height="12" rx="1"></rect></svg>
+        <span id="audio-label">Escuchar descripción</span>
+      </button>
+      <div id="audio-wave" class="audio-wave" hidden><span></span><span></span><span></span><span></span><span></span></div>
+    </div>
+
+    <div id="panel-grid" class="panel__grid"></div>
+
+    <p class="panel__source">Fuentes: Natural Earth · mledoze/countries · narración con Web Speech API</p>
+  </aside>
+
+  <!-- Pista inicial -->
+  <div id="hint" class="hint">Toca cualquier país para explorarlo</div>
+
+  <!-- Librería del globo (CDN) + datos + lógica -->
+  <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.46.1/dist/globe.gl.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
